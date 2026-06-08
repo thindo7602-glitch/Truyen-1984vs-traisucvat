@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trại Súc Vật & 1984 — Hai Mô Hình Toàn Trị</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600;1,6..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,300;1,8..60,400&family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN SYSTEM — SPLIT DUALITY THEME
+   Warm amber/sepia (Animal Farm) vs Cold steel/indigo (1984)
+═══════════════════════════════════════════════════════ */
+:root {
+  /* Neutral spine */
+  --void:        #08080f;
+  --deep:        #0d0d18;
+  --mid:         #141420;
+  --surface:     #1c1c2e;
+  --border-d:    #2e2e48;
+  --muted-d:     #5a5a7a;
+  --faded-d:     #8888a8;
+  --body-d:      #cccce0;
+  --bright-d:    #eeeef8;
+
+  /* Animal Farm — warm amber/sepia */
+  --af-bg:       #f7f0e0;
+  --af-paper:    #ede5cc;
+  --af-border:   #c8a85a;
+  --af-muted:    #9a7a38;
+  --af-faded:    #6a5020;
+  --af-body:     #2e2010;
+  --af-ink:      #120c04;
+  --af-red:      #9b2020;
+  --af-amber:    #c47c10;
+  --af-green:    #2a6040;
+
+  /* 1984 — cold steel/indigo */
+  --nf-bg:       #0f0f1c;
+  --nf-paper:    #141428;
+  --nf-border:   #3a3a70;
+  --nf-muted:    #5a5a90;
+  --nf-faded:    #8888b8;
+  --nf-body:     #c0c0e0;
+  --nf-bright:   #e8e8ff;
+  --nf-red:      #8b1a2e;
+  --nf-teal:     #2a7a7a;
+  --nf-gold:     #c9a84c;
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-body:    'Source Serif 4', Georgia, serif;
+  --font-label:   'Barlow Condensed', 'Helvetica Condensed', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--body-d);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.88;
+  overflow-x: hidden;
+}
+
+/* Noise */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+/* ── READING BAR ────────────────────────────────────── */
+.reading-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--af-red), var(--af-amber), var(--nf-teal), var(--nf-gold));
+  width: 0%; z-index: 300; transition: width 0.1s linear;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SPLIT COVER — THE SIGNATURE DESIGN ELEMENT
+   Left half: Animal Farm warm sepia
+   Right half: 1984 cold steel
+═══════════════════════════════════════════════════════ */
+.split-cover {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 900px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  animation: coverIn 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Left panel — Animal Farm */
+.cover-left {
+  position: relative;
+  background: #1a1008;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 52px 48px;
+}
+
+.cover-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(196,124,16,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 80% 70%, rgba(155,32,32,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(42,96,64,0.12) 0%, transparent 45%);
+}
+
+/* Diagonal stripes — propaganda poster feel */
+.cover-left::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -55deg, transparent 0, transparent 36px,
+    rgba(196,124,16,0.04) 36px, rgba(196,124,16,0.04) 37px
+  );
+}
+
+/* Right panel — 1984 */
+.cover-right {
+  position: relative;
+  background: #050510;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 52px 48px;
+}
+
+.cover-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 70% 20%, rgba(124,111,205,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 70%, rgba(42,122,122,0.12) 0%, transparent 55%);
+}
+
+/* Grid overlay for 1984 side */
+.cover-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Center spine / divider */
+.cover-spine {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--af-amber), var(--nf-gold), transparent);
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.cover-spine::before {
+  content: 'VS';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--void);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--af-amber);
+  font-family: var(--font-label);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.3em;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+/* Cover text elements */
+.cover-eyebrow {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.42em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  position: relative; z-index: 2;
+}
+
+.cover-left  .cover-eyebrow { color: var(--af-amber); }
+.cover-right .cover-eyebrow { color: var(--nf-gold); }
+
+.cover-book-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  position: relative; z-index: 2;
+}
+
+.cover-left  .cover-book-title { font-size: clamp(28px,4.5vw,54px); color: #f5e8c0; }
+.cover-right .cover-book-title { font-size: clamp(28px,4.5vw,54px); color: #e0e0ff; }
+
+.cover-book-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(13px,1.6vw,17px);
+  line-height: 1.5;
+  margin-bottom: 32px;
+  position: relative; z-index: 2;
+}
+
+.cover-left  .cover-book-subtitle { color: rgba(196,160,90,0.7); }
+.cover-right .cover-book-subtitle { color: rgba(180,180,220,0.6); }
+
+.cover-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  position: relative; z-index: 2;
+}
+
+.cover-left  .cover-tag { border: 1px solid rgba(155,32,32,0.6); color: var(--af-red); }
+.cover-right .cover-tag { border: 1px solid rgba(42,122,122,0.6); color: var(--nf-teal); }
+
+/* Year badges */
+.year-badge {
+  position: absolute; top: 40px;
+  font-family: var(--font-display);
+  font-size: clamp(72px,12vw,140px);
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-left  .year-badge { right: -10px; color: var(--af-amber); }
+.cover-right .year-badge { left: -10px;  color: var(--nf-gold); }
+
+/* ── COVER BOTTOM BAR ─────────────────────────────── */
+.cover-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,0.7);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  padding: 18px 48px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.cover-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(13px,2vw,20px);
+  font-weight: 700; font-style: italic;
+  color: rgba(240,230,200,0.9);
+  text-align: center; letter-spacing: 0.04em;
+}
+
+.cover-main-title span { color: var(--af-amber); }
+
+/* ═══════════════════════════════════════════════════════
+   JOURNAL HEADER
+═══════════════════════════════════════════════════════ */
+.journal-header {
+  background: var(--deep);
+  border-bottom: 1px solid var(--border-d);
+  padding: 24px 48px;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+  animation: fadeUp 0.8s ease 0.5s both;
+}
+
+.journal-name {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--nf-gold);
+}
+
+.journal-meta {
+  font-family: var(--font-label);
+  font-size: 9px; letter-spacing: 0.25em; color: var(--muted-d);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TABLE OF CONTENTS
+═══════════════════════════════════════════════════════ */
+.toc-wrap {
+  max-width: 1020px; margin: 0 auto;
+  padding: 48px 48px 0;
+}
+
+.toc-box {
+  background: var(--surface);
+  border: 1px solid var(--border-d);
+  padding: 36px 40px;
+  margin-bottom: 64px;
+  animation: fadeUp 0.8s ease 0.7s both;
+}
+
+.toc-header-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-d);
+}
+
+.toc-label {
+  font-family: var(--font-label);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.toc-af { color: var(--af-amber); }
+.toc-nf { color: var(--nf-gold); }
+
+.toc-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted-d); }
+
+.toc-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px 48px;
+}
+
+.toc-item {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 7px 0; font-family: var(--font-body);
+  font-size: 13.5px; color: var(--faded-d);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.toc-n {
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700; font-style: italic;
+  min-width: 18px;
+}
+
+.toc-af-n { color: var(--af-red); }
+.toc-nf-n { color: var(--nf-teal); }
+
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-d);
+  margin: 0 4px; align-self: flex-end; margin-bottom: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════════════════ */
+.content-wrap {
+  position: relative; z-index: 1;
+  max-width: 1020px; margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+/* ── ABSTRACT ─────────────────────────────────────── */
+.abstract {
+  position: relative;
+  padding: 36px 40px; margin-bottom: 72px;
+  animation: fadeUp 0.8s ease 0.9s both;
+  background: var(--surface);
+  border: 1px solid var(--border-d);
+  border-top: 3px solid var(--af-amber);
+}
+
+.abstract::after {
+  content: '';
+  position: absolute; top: -3px; right: 0;
+  width: 50%; height: 3px;
+  background: var(--nf-teal);
+}
+
+.abstract-label {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.42em;
+  text-transform: uppercase; color: var(--nf-gold);
+  margin-bottom: 14px;
+}
+
+.abstract p {
+  font-style: italic; font-size: 17px;
+  color: var(--faded-d); line-height: 1.85;
+  text-align: justify;
+}
+
+.kw-row {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--border-d);
+  font-size: 12px; color: var(--muted-d);
+}
+
+.kw-row strong {
+  font-family: var(--font-label); font-size: 9px;
+  font-weight: 700; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--nf-gold);
+  margin-right: 8px;
+}
+
+.kw {
+  display: inline-block;
+  border: 1px solid var(--border-d);
+  padding: 2px 10px; margin: 2px 3px;
+  font-size: 11px; color: var(--faded-d);
+}
+
+/* ── SECTION HEADERS ──────────────────────────────── */
+.section { margin-bottom: 80px; animation: fadeUp 0.7s ease both; }
+
+.section-header {
+  margin-bottom: 36px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-d);
+  position: relative;
+}
+
+/* Dual-color accent bar */
+.section-header::before {
+  content: '';
+  position: absolute; bottom: -1px; left: 0;
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, var(--af-amber), var(--nf-teal));
+}
+
+.sec-eyebrow {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.42em;
+  text-transform: uppercase; color: var(--nf-teal);
+  margin-bottom: 10px; display: block;
+}
+
+.sec-num-inline {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 700; font-style: italic;
+  color: var(--af-amber); margin-right: 10px;
+}
+
+h2.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px,2.8vw,30px);
+  font-weight: 700; line-height: 1.2;
+  color: var(--bright-d); letter-spacing: 0.01em;
+}
+
+h2.sec-title em { font-style: italic; color: var(--af-amber); }
+h2.sec-title em.b { color: var(--nf-teal); }
+
+/* ── BODY TEXT ────────────────────────────────────── */
+.body-text p {
+  margin-bottom: 1.5em; text-align: justify;
+  hyphens: auto; font-size: 18px; color: var(--body-d);
+}
+
+.body-text p + p { text-indent: 1.8em; }
+
+.body-text p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 82px; font-weight: 900;
+  float: left; line-height: 0.78;
+  margin: 10px 12px 0 0;
+  background: linear-gradient(135deg, var(--af-amber), var(--nf-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+strong { color: var(--af-amber); font-weight: 600; }
+em.r   { color: var(--af-red); font-style: italic; }
+em     { font-style: italic; color: var(--faded-d); }
+
+/* ── SPLIT COMPARE BLOCK ──────────────────────────── */
+.split-compare {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; margin: 44px 0;
+  border: 1px solid var(--border-d);
+  overflow: hidden;
+}
+
+.sc-half {
+  padding: 28px 28px;
+}
+
+.sc-af {
+  background: rgba(196,124,16,0.06);
+  border-right: 1px solid var(--border-d);
+}
+
+.sc-nf {
+  background: rgba(42,122,122,0.06);
+}
+
+.sc-label {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 800; letter-spacing: 0.38em;
+  text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.sc-af .sc-label { color: var(--af-amber); }
+.sc-nf .sc-label { color: var(--nf-teal); }
+
+.sc-label::after {
+  content: ''; flex: 1; height: 1px;
+}
+
+.sc-af .sc-label::after { background: rgba(196,124,16,0.3); }
+.sc-nf .sc-label::after { background: rgba(42,122,122,0.3); }
+
+.sc-half p, .sc-half li {
+  font-size: 15.5px; color: var(--faded-d); line-height: 1.75;
+}
+
+.sc-half ul { padding-left: 18px; }
+.sc-half li { margin-bottom: 6px; }
+.sc-af li::marker { color: var(--af-amber); }
+.sc-nf li::marker { color: var(--nf-teal); }
+
+.sc-half strong { font-weight: 600; }
+.sc-af strong { color: var(--af-amber); }
+.sc-nf strong { color: var(--nf-teal); }
+
+/* ── PULL QUOTE ───────────────────────────────────── */
+.pullquote {
+  position: relative; margin: 44px 0;
+  padding: 32px 36px 32px 76px;
+}
+
+.pullquote-af {
+  border-left: 5px solid var(--af-amber);
+  background: rgba(196,124,16,0.06);
+}
+
+.pullquote-nf {
+  border-left: 5px solid var(--nf-teal);
+  background: rgba(42,122,122,0.06);
+}
+
+.pullquote::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 130px; font-weight: 900;
+  position: absolute; left: 8px; top: -4px;
+  line-height: 1; opacity: 0.2;
+}
+
+.pullquote-af::before { color: var(--af-amber); }
+.pullquote-nf::before { color: var(--nf-teal); }
+
+.pullquote p {
+  font-family: var(--font-display);
+  font-style: italic !important;
+  font-size: clamp(17px,2.2vw,22px) !important;
+  line-height: 1.5 !important;
+  color: var(--bright-d) !important;
+  margin-bottom: 12px !important;
+  text-indent: 0 !important;
+}
+
+.pullquote cite {
+  font-family: var(--font-label);
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; font-style: normal;
+}
+
+.pullquote-af cite { color: var(--af-muted); }
+.pullquote-nf cite { color: var(--nf-muted); }
+
+/* ── FULL BLEED BANNER ────────────────────────────── */
+.bleed-banner {
+  margin: 56px calc(-48px);
+  background: var(--mid);
+  border-top: 1px solid var(--border-d);
+  border-bottom: 1px solid var(--border-d);
+  padding: 52px 80px;
+  position: relative; overflow: hidden; text-align: center;
+}
+
+.bleed-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 40% 100% at 25% 50%, rgba(196,124,16,0.07), transparent),
+    radial-gradient(ellipse 40% 100% at 75% 50%, rgba(42,122,122,0.07), transparent);
+}
+
+.bleed-banner blockquote {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(16px,2.4vw,24px);
+  font-weight: 700; font-style: italic;
+  line-height: 1.4; max-width: 760px;
+  margin: 0 auto 14px; letter-spacing: 0.01em;
+  background: linear-gradient(90deg, var(--af-amber), var(--bright-d), var(--nf-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bleed-banner cite {
+  position: relative; z-index: 1;
+  font-family: var(--font-body);
+  font-style: italic; font-size: 13px;
+  color: var(--muted-d);
+}
+
+/* ── CALLOUT BOXES ────────────────────────────────── */
+.callout {
+  margin: 36px 0; padding: 22px 28px;
+  font-size: 16.5px;
+}
+
+.c-af {
+  background: rgba(196,124,16,0.07);
+  border: 1px solid rgba(196,124,16,0.25);
+  border-left: 5px solid var(--af-amber);
+}
+
+.c-nf {
+  background: rgba(42,122,122,0.07);
+  border: 1px solid rgba(42,122,122,0.25);
+  border-left: 5px solid var(--nf-teal);
+}
+
+.c-both {
+  background: var(--surface);
+  border: 1px solid var(--border-d);
+  border-image: linear-gradient(180deg, var(--af-amber), var(--nf-teal)) 1;
+}
+
+.c-dark {
+  background: var(--mid);
+  border: 1px solid var(--border-d);
+  border-left: 5px solid var(--nf-gold);
+}
+
+.c-label {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 800; letter-spacing: 0.4em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+
+.c-af .c-label  { color: var(--af-amber); }
+.c-nf .c-label  { color: var(--nf-teal); }
+.c-both .c-label { color: var(--nf-gold); }
+.c-dark .c-label { color: var(--nf-gold); }
+
+.callout p, .callout li {
+  color: var(--faded-d); line-height: 1.78;
+}
+
+.c-dark p, .c-dark li { color: var(--body-d); }
+.callout ul { padding-left: 20px; }
+.callout li { margin-bottom: 7px; }
+.c-af li::marker  { color: var(--af-amber); }
+.c-nf li::marker  { color: var(--nf-teal); }
+.c-both li::marker { color: var(--nf-gold); }
+.c-dark li::marker { color: var(--nf-gold); }
+
+/* ── MASTER COMPARISON TABLE ──────────────────────── */
+.master-table {
+  width: 100%; border-collapse: collapse;
+  margin: 32px 0; font-size: 14.5px;
+}
+
+.master-table thead tr {
+  background: var(--mid);
+}
+
+.master-table th {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 800; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 13px 16px; text-align: left;
+  border-bottom: 2px solid var(--border-d);
+}
+
+.master-table th:first-child { color: var(--nf-gold); }
+.master-table th:nth-child(2) { color: var(--af-amber); border-bottom-color: var(--af-amber); }
+.master-table th:nth-child(3) { color: var(--nf-teal);  border-bottom-color: var(--nf-teal); }
+
+.master-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-d);
+  vertical-align: top; line-height: 1.65;
+}
+
+.master-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+.master-table tr:hover td           { background: rgba(255,255,255,0.04); }
+
+.master-table td:first-child {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 600; font-style: italic;
+  color: var(--bright-d); width: 22%;
+}
+
+.master-table td:nth-child(2) { color: rgba(196,160,90,0.85); width: 39%; }
+.master-table td:nth-child(3) { color: rgba(150,200,200,0.85); width: 39%; }
+
+/* ── ORNAMENT ─────────────────────────────────────── */
+.ornament {
+  text-align: center; margin: 52px 0;
+  display: flex; align-items: center; gap: 16px;
+  color: var(--border-d);
+}
+
+.ornament::before, .ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-d), transparent);
+}
+
+.ornament-inner {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.5em;
+  text-transform: uppercase; color: var(--muted-d);
+  white-space: nowrap;
+}
+
+/* ── ENDNOTES ─────────────────────────────────────── */
+.endnotes {
+  margin-top: 72px; padding-top: 36px;
+  border-top: 2px solid var(--border-d);
+}
+
+.endnotes-title {
+  font-family: var(--font-label);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--nf-gold);
+  margin-bottom: 24px;
+}
+
+.ref-list { list-style: none; counter-reset: refs; }
+
+.ref-list li {
+  counter-increment: refs;
+  display: flex; gap: 10px; margin-bottom: 9px;
+  font-size: 14px; color: var(--muted-d); line-height: 1.65;
+}
+
+.ref-list li::before {
+  content: counter(refs) '.';
+  font-family: var(--font-label);
+  font-size: 10px; font-weight: 700;
+  color: var(--af-muted); min-width: 22px; padding-top: 2px;
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+.journal-footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border-d);
+  padding: 30px 48px; margin-top: 64px;
+}
+
+.footer-inner {
+  max-width: 1020px; margin: 0 auto;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+.footer-brand {
+  font-family: var(--font-label);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--muted-d);
+}
+
+.footer-copy {
+  font-family: var(--font-body);
+  font-size: 12px; font-style: italic; color: var(--border-d);
+}
+
+/* ── ANIMATIONS ───────────────────────────────────── */
+@keyframes coverIn {
+  from { opacity: 0; transform: scale(1.02); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section { animation-delay: calc(var(--i,0) * 0.08s); }
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 700px) {
+  .split-cover    { grid-template-columns: 1fr; height: auto; max-height: none; }
+  .cover-right    { display: none; }
+  .cover-spine    { display: none; }
+  .split-compare  { grid-template-columns: 1fr; }
+  .sc-af          { border-right: none; border-bottom: 1px solid var(--border-d); }
+  .toc-grid       { grid-template-columns: 1fr; }
+  .toc-wrap, .content-wrap { padding-left: 22px; padding-right: 22px; }
+  .bleed-banner   { margin: 44px -22px; padding: 40px 28px; }
+  .journal-header { padding: 18px 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- ═══════════════ SPLIT COVER ══════════════════════ -->
+<div class="split-cover">
+  <!-- Left: Animal Farm -->
+  <div class="cover-left">
+    <div class="year-badge">1945</div>
+    <div class="cover-eyebrow">George Orwell · 1945</div>
+    <div class="cover-book-title">Trại<br>Súc Vật</div>
+    <div class="cover-book-subtitle">Ngụ ngôn về cách mạng phản bội — toàn trị lộ thiên, bạo lực thô, lý tưởng bị đánh cắp ngay trước mắt</div>
+    <div class="cover-tag">★ Mô Hình Toàn Trị Cứng</div>
+  </div>
+
+  <!-- Spine -->
+  <div class="cover-spine"></div>
+
+  <!-- Right: 1984 -->
+  <div class="cover-right">
+    <div class="year-badge">1984</div>
+    <div class="cover-eyebrow">George Orwell · 1949</div>
+    <div class="cover-book-title">Mười<br>Chín Tám Tư</div>
+    <div class="cover-book-subtitle">Dystopia tương lai — toàn trị hoàn hảo, kiểm soát tư tưởng, không gian cho sự đề kháng bị xóa sổ hoàn toàn</div>
+    <div class="cover-tag">▸ Mô Hình Toàn Trị Siêu Việt</div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="cover-bottom">
+    <div class="cover-main-title">
+      Hai Mô Hình Toàn Trị Của Orwell —
+      <span>Từ Chuồng Trại Đến Oceania, Quyền Lực Tha Hóa Như Thế Nào?</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ JOURNAL BAR ══════════════════════ -->
+<div class="journal-header">
+  <div class="journal-name">Tạp Chí Văn Học & Chính Trị Học So Sánh</div>
+  <div class="journal-meta">Vol. X · Số Đặc Biệt Orwell · 2026 · ISSN 1948-3320</div>
+</div>
+
+<!-- ═══════════════ TOC ═══════════════════════════════ -->
+<div class="toc-wrap">
+  <div class="toc-box">
+    <div class="toc-header-row">
+      <span class="toc-label toc-af">Trại Súc Vật</span>
+      <div class="toc-dot"></div>
+      <span class="toc-label toc-nf">1984</span>
+      <div class="toc-dot"></div>
+      <span class="toc-label" style="color:var(--nf-gold)">So Sánh</span>
+    </div>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-n toc-af-n">I</span>Dẫn Nhập: Hai Cuốn Sách, Một Câu Hỏi<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-nf-n">VI</span>Kiểm Soát Tư Tưởng: Squealer vs Newspeak<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-af-n">II</span>Hai Bức Chân Dung Của Toàn Trị<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-nf-n">VII</span>Người Bị Trị: Boxer vs Winston<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-af-n">III</span>Nguồn Gốc Quyền Lực: Bạo Lực vs Kỹ Thuật<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-nf-n">VIII</span>Vai Trò Của Lịch Sử Và Ký Ức<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-af-n">IV</span>Mục Tiêu Của Quyền Lực: Lợi Ích vs Quyền Lực Thuần Túy<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-nf-n">IX</span>Có Lối Thoát Không? Triết Học Về Hy Vọng<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n toc-af-n">V</span>Cơ Chế Tha Hóa: Từng Bước vs Hệ Thống Hóa<span class="toc-dots"></span></div>
+      <div class="toc-item"><span class="toc-n" style="color:var(--nf-gold)">·</span>Bảng So Sánh Tổng Hợp & Tài Liệu Tham Khảo<span class="toc-dots"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTENT ═══════════════════════════ -->
+<main class="content-wrap">
+
+  <!-- ABSTRACT -->
+  <div class="abstract">
+    <div class="abstract-label">Tóm Tắt · So Sánh Văn Học</div>
+    <p>George Orwell xuất bản <em>Animal Farm</em> năm 1945 và <em>1984</em> năm 1949 — hai tác phẩm cách nhau chỉ bốn năm nhưng đại diện cho hai cấp độ tư duy hoàn toàn khác nhau về toàn trị. Bài viết này phân tích song song hai tác phẩm theo tám chiều đối chiếu: nguồn gốc quyền lực, cơ chế tha hóa, công cụ kiểm soát ngôn ngữ và tư tưởng, mối quan hệ với sự thật và lịch sử, số phận của những kẻ bị cai trị, vai trò của bạo lực, câu hỏi về hy vọng, và cuối cùng: điều gì khiến <em>1984</em> đáng sợ hơn <em>Animal Farm</em> một cách căn bản — không phải vì nó tàn bạo hơn, mà vì trong đó không còn gì để đề kháng nữa.</p>
+    <div class="kw-row">
+      <strong>Từ khóa</strong>
+      <span class="kw">so sánh văn học</span>
+      <span class="kw">toàn trị</span>
+      <span class="kw">tha hóa quyền lực</span>
+      <span class="kw">kiểm soát tư tưởng</span>
+      <span class="kw">Animal Farm</span>
+      <span class="kw">1984</span>
+      <span class="kw">Newspeak</span>
+      <span class="kw">Orwell</span>
+    </div>
+  </div>
+
+  <!-- ─── I ─────────────────────────────────────────── -->
+  <section class="section" style="--i:1">
+    <div class="section-header">
+      <span class="sec-eyebrow">Dẫn Nhập</span>
+      <h2 class="sec-title"><span class="sec-num-inline">I.</span>Hai Cuốn Sách, Một Câu Hỏi —<br><em>Tại Sao Orwell Phải Viết Cả Hai?</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Có một câu hỏi mà bất kỳ ai đọc cả hai tác phẩm của Orwell đều phải tự đặt ra: tại sao ông cần viết cả hai? Nếu <em>Animal Farm</em> đã nói lên tất cả những gì ông muốn về toàn trị, tại sao lại có <em>1984</em>? Và nếu <em>1984</em> là tác phẩm hoàn chỉnh hơn, tại sao <em>Animal Farm</em> vẫn cần tồn tại? Câu trả lời, tôi tin, nằm ở chỗ hai cuốn sách không nói cùng một điều — chúng nói hai giai đoạn của cùng một nỗi kinh hoàng.</p>
+      <p><em>Animal Farm</em> trả lời câu hỏi: <strong>Làm thế nào một chế độ tốt đẹp trở thành chế độ xấu?</strong> Đây là câu hỏi lịch sử, hồi tưởng, và trong một nghĩa nào đó, vẫn còn hy vọng — vì nếu ta hiểu cơ chế tha hóa, ta có thể can thiệp vào nó. <em>1984</em> trả lời câu hỏi khác và đáng sợ hơn: <strong>Khi chế độ xấu đã hoàn chỉnh, trông nó như thế nào?</strong> Và câu trả lời là: nó trông như Oceania — nơi mà câu hỏi đầu tiên không còn có thể được đặt ra nữa, vì không ai còn đủ ngôn ngữ để đặt nó.</p>
+      <p>Nhà phê bình văn học Irving Howe, trong tác phẩm <em>Politics and the Novel</em> (1957), gọi đây là sự khác biệt giữa <em>satire</em> (châm biếm) và <em>dystopia</em> (phản địa đàng): châm biếm nhìn về quá khứ và hiện tại để chỉ ra những điều sai trái có thể sửa; dystopia nhìn về tương lai để cảnh báo về những điều sai trái có thể trở thành không thể sửa. <em>Animal Farm</em> là châm biếm; <em>1984</em> là dystopia. Và Orwell cần cả hai vì cả hai đều đúng theo cách của chúng.</p>
+    </div>
+
+    <div class="pullquote pullquote-af">
+      <p>Trong Animal Farm, chúng ta biết điều gì đang xảy ra — chúng ta chỉ không thể ngăn nó. Trong 1984, chúng ta không biết — và đó chính xác là vấn đề.</p>
+      <cite>— Irving Howe, Politics and the Novel, 1957</cite>
+    </div>
+  </section>
+
+  <!-- ─── II ────────────────────────────────────────── -->
+  <section class="section" style="--i:2">
+    <div class="section-header">
+      <span class="sec-eyebrow">Hai Mô Hình</span>
+      <h2 class="sec-title"><span class="sec-num-inline">II.</span>Hai Bức Chân Dung Của Toàn Trị —<br><em>Chuồng Trại</em> và <em class="b">Oceania</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Điểm khởi đầu của mọi so sánh là nhận ra sự khác biệt căn bản trong phạm vi tham vọng của hai tác phẩm. <em>Animal Farm</em> là một câu chuyện về một nơi cụ thể — một trang trại ở nước Anh — với một thời gian cụ thể có thể nhận ra là Cách mạng Nga. <em>1984</em> là một câu chuyện về toàn bộ một thế giới đã bị toàn trị hóa hoàn toàn — không có không gian bên ngoài để chạy trốn, không có tiêu chuẩn bên ngoài để so sánh.</p>
+      <p>Sự khác biệt về quy mô này không phải ngẫu nhiên — nó phản ánh hai giai đoạn trong tư duy chính trị của Orwell. Năm 1945, ông còn tin rằng toàn trị là một sự lệch lạc của cách mạng — một bệnh lý có thể nhận diện và điều trị. Năm 1949, sau khi chứng kiến chiến tranh lạnh bắt đầu, bom nguyên tử xuất hiện, và Stalinist tiếp tục củng cố quyền lực bất chấp mọi kỳ vọng, ông đã thay đổi câu hỏi: điều gì xảy ra nếu toàn trị không phải là bệnh lý mà là trạng thái ổn định — nếu nó không có xu hướng tự sụp đổ mà ngược lại, có thể tự duy trì vĩnh viễn?</p>
+    </div>
+
+    <div class="split-compare">
+      <div class="sc-half sc-af">
+        <div class="sc-label">Trại Súc Vật</div>
+        <ul>
+          <li><strong>Bối cảnh:</strong> Một trang trại ở nước Anh — hữu hạn, cụ thể, có thể thoát khỏi</li>
+          <li><strong>Kẻ thù:</strong> Nhận diện được — Napoleon, Squealer, đàn chó</li>
+          <li><strong>Thất bại:</strong> Mở — loài vật biết mình đã bị phản bội</li>
+          <li><strong>Hy vọng:</strong> Ngầm — nhận thức là bước đầu của đề kháng</li>
+          <li><strong>Thông điệp:</strong> Đây là cách cách mạng bị phản bội — đừng để điều này xảy ra</li>
+          <li><strong>Thể loại:</strong> Ngụ ngôn chính trị — châm biếm</li>
+        </ul>
+      </div>
+      <div class="sc-half sc-nf">
+        <div class="sc-label">1984</div>
+        <ul>
+          <li><strong>Bối cảnh:</strong> Oceania — toàn bộ một thế giới, không còn bên ngoài</li>
+          <li><strong>Kẻ thù:</strong> Vô hình — Big Brother có thể không tồn tại; O'Brien là bạn hay thù?</li>
+          <li><strong>Thất bại:</strong> Tuyệt đối — Winston cuối cùng thực sự yêu Big Brother</li>
+          <li><strong>Hy vọng:</strong> Bị xóa bỏ hoàn toàn — Proles không thể nổi dậy vì thiếu ý thức</li>
+          <li><strong>Thông điệp:</strong> Đây là điểm cuối của con đường — nơi không còn đường quay lại</li>
+          <li><strong>Thể loại:</strong> Dystopia — cảnh báo triết học</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── III ───────────────────────────────────────── -->
+  <section class="section" style="--i:3">
+    <div class="section-header">
+      <span class="sec-eyebrow">Nguồn Gốc Quyền Lực</span>
+      <h2 class="sec-title"><span class="sec-num-inline">III.</span>Bạo Lực Thô vs Kỹ Thuật Tinh Vi —<br><em>Napoleon Dùng Chó, Big Brother Dùng Gương</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Một trong những điểm khác biệt cơ bản nhất giữa hai tác phẩm là <strong>cơ chế quyền lực</strong>. Napoleon trong <em>Animal Farm</em> củng cố quyền lực bằng những phương tiện mà về cơ bản vẫn là phương tiện truyền thống: vũ lực thô (đàn chó), kiểm soát thực phẩm, tuyên truyền qua Squealer, và sử dụng kẻ thù bên ngoài (con người) như mối đe dọa. Đây là những phương pháp mà bất kỳ nhà độc tài lịch sử nào cũng có thể nhận ra.</p>
+      <p>Big Brother trong <em>1984</em> hoạt động ở một cấp độ hoàn toàn khác. Quyền lực của Đảng không cần bạo lực thường xuyên — không phải vì nó từ bỏ bạo lực, mà vì nó đã xây dựng được một hệ thống trong đó bạo lực chỉ cần thiết như biện pháp khẩn cấp cuối cùng. Đảng kiểm soát <em>thực tại nhận thức</em> của người dân — không chỉ những gì họ làm hay nói, mà những gì họ có thể nghĩ và cảm thấy.</p>
+
+      <div class="callout c-both">
+        <div class="c-label">Cấu Trúc Quyền Lực — So Sánh Trực Tiếp</div>
+        <table class="master-table" style="margin:12px 0 0">
+          <tr>
+            <th>Chiều Cạnh</th>
+            <th>Trại Súc Vật — Napoleon</th>
+            <th>1984 — Big Brother</th>
+          </tr>
+          <tr>
+            <td>Nền tảng quyền lực</td>
+            <td>Bạo lực vật lý + kiểm soát thực phẩm + tuyên truyền</td>
+            <td>Kiểm soát nhận thức + Newspeak + giám sát toàn diện + tra tấn tâm lý</td>
+          </tr>
+          <tr>
+            <td>Xử lý đối lập</td>
+            <td>Trục xuất (Snowball) hoặc xử tử công khai</td>
+            <td>Tra tấn đến khi nạn nhân thực sự ủng hộ chế độ, rồi xử tử</td>
+          </tr>
+          <tr>
+            <td>Vũ khí chính</td>
+            <td>Đàn chó + Squealer</td>
+            <td>Telescreen + Newspeak + Cảnh sát Tư tưởng + Phòng 101</td>
+          </tr>
+          <tr>
+            <td>Cần đến người dân không?</td>
+            <td>Cần lao động + sự phục tùng hành vi</td>
+            <td>Cần sự phục tùng tư tưởng — không phục tùng hành vi thôi chưa đủ</td>
+          </tr>
+          <tr>
+            <td>Xử lý quá khứ</td>
+            <td>Viết lại dần dần, Squealer điều chỉnh ký ức</td>
+            <td>Công nghiệp hóa — Bộ Sự Thật xóa mọi dấu vết, mỗi ngày</td>
+          </tr>
+          <tr>
+            <td>Điểm yếu của chế độ</td>
+            <td>Có — loài vật vẫn có ký ức, vẫn biết "trước đây khác"</td>
+            <td>Không — không còn tiêu chuẩn bên ngoài để so sánh</td>
+          </tr>
+        </table>
+      </div>
+
+      <p>Sự khác biệt then chốt: Napoleon muốn <em>quyền lực</em> và dùng mọi phương tiện để có nó. Đảng của Big Brother muốn <em>bản thân quyền lực</em> — không phải những thứ có thể mua bằng quyền lực. Như O'Brien giải thích một cách lạnh lùng: "Đảng không muốn giàu có hay xa hoa... Chúng tôi muốn quyền lực thuần túy." Đây là bước leo thang từ độc tài sang toàn trị theo nghĩa triết học — khi mục đích của hệ thống không còn là gì ngoài sự duy trì của chính nó.</p>
+    </div>
+  </section>
+
+  <div class="bleed-banner">
+    <blockquote>"Napoleon muốn quyền lực để được ăn táo và ngủ trên giường. Big Brother muốn quyền lực để muốn quyền lực. Đó là khoảng cách giữa một tên cướp và một tôn giáo."</blockquote>
+    <cite>— Phân tích so sánh dựa trên Orwell</cite>
+  </div>
+
+  <!-- ─── IV ────────────────────────────────────────── -->
+  <section class="section" style="--i:4">
+    <div class="section-header">
+      <span class="sec-eyebrow">Mục Tiêu Quyền Lực</span>
+      <h2 class="sec-title"><span class="sec-num-inline">IV.</span>Lợi Ích vs Quyền Lực Thuần Túy —<br><em>Tại Sao Đây Là Sự Khác Biệt Định Mệnh</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Triết học chính trị từ Aristotle đến Machiavelli đến Weber đều đồng ý trên một điểm: mọi hệ thống quyền lực đều cần một <em>telos</em> — một mục đích, một lý do tồn tại ngoài bản thân quyền lực. Ngay cả những chế độ tàn bạo nhất trong lịch sử đều biện hộ cho sự tồn tại của mình bằng một mục tiêu bên ngoài: vinh quang quốc gia, thuần chủng chủng tộc, giải phóng giai cấp, an ninh quốc gia. Những mục tiêu này có thể là dối trá hay man rợ — nhưng chúng tạo ra một điểm yếu: chúng có thể bị thách thức bằng bằng chứng thực tế.</p>
+      <p>Napoleon trong <em>Animal Farm</em> vẫn còn thuộc về loại quyền lực này. Anh ta muốn những thứ vật chất — thực phẩm tốt hơn, điều kiện sống tốt hơn, sự tôn trọng của con người. Điều này làm cho anh ta có thể đoán trước và về mặt lý thuyết, có thể thay thế bằng ai đó thỏa mãn những mục tiêu đó hiệu quả hơn. Hệ thống của Napoleon là <em>kleptocracy</em> — tham nhũng hệ thống — đáng sợ nhưng không phải là loại toàn trị triệt để nhất.</p>
+
+      <div class="callout c-nf">
+        <div class="c-label">Luận Điểm Của O'Brien — Mục Đích Cuối Cùng Của Đảng</div>
+        <p>Trong buổi tra tấn Winston tại Phòng 101, O'Brien giải thích bản chất thực sự của Đảng: <em>"Đảng không tìm kiếm quyền lực vì lợi ích của đa số. Chúng tôi tìm kiếm quyền lực vì lợi ích của quyền lực. Chúng tôi không quan tâm đến sự giàu có của người khác hay của chính mình; chúng tôi không quan tâm đến xa hoa hay tuổi thọ hay hạnh phúc; chỉ quyền lực thuần túy. Quyền lực không phải là phương tiện; nó là mục đích."</em> Đây là điều Orwell coi là bước tiến hóa cuối cùng và kinh khủng nhất của toàn trị.</p>
+      </div>
+
+      <p>Đây là bước nhảy vọt định mệnh từ <em>Animal Farm</em> sang <em>1984</em>. Một chế độ muốn quyền lực vì lợi ích có thể bị lật đổ khi nó thất bại trong việc cung cấp những lợi ích đó. Nhưng một chế độ muốn quyền lực chỉ vì quyền lực — như O'Brien mô tả — không có điểm yếu loại đó. Nó không thể thất bại vì nó không có mục tiêu bên ngoài để thất bại trong việc đạt được. Mọi sự đau khổ của người dân chỉ là bằng chứng về quyền lực của Đảng, không phải sự thất bại của nó.</p>
+    </div>
+  </section>
+
+  <!-- ─── V ─────────────────────────────────────────── -->
+  <section class="section" style="--i:5">
+    <div class="section-header">
+      <span class="sec-eyebrow">Cơ Chế Tha Hóa</span>
+      <h2 class="sec-title"><span class="sec-num-inline">V.</span>Từng Bước vs Hệ Thống Hóa —<br><em>Tha Hóa Tình Cờ và Tha Hóa Được Thiết Kế</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Cơ chế tha hóa trong hai tác phẩm khác nhau theo một cách rất nói lên nhiều điều. Trong <em>Animal Farm</em>, tha hóa xảy ra <em>từng bước, hầu như tình cờ</em> — Napoleon không ngồi xuống và lên kế hoạch trở thành bạo chúa từ đầu. Mỗi đặc quyền dẫn đến đặc quyền tiếp theo; mỗi vi phạm nhỏ làm cho vi phạm lớn hơn trở nên dễ biện hộ hơn. Đây là logic của những quyết định nhỏ tích lũy thành thảm họa lớn — điều mà Hannah Arendt gọi là "sự tầm thường của cái ác".</p>
+      <p>Trong <em>1984</em>, ngược lại, không có gì là tình cờ. Hệ thống Oceania được <em>thiết kế từ đầu</em> để duy trì quyền lực vĩnh viễn. Newspeak, Doublethink, Telescreen, Bộ Sự Thật — tất cả là những bộ phận của một cỗ máy được kỹ thuật hóa cao. O'Brien là kỹ sư của cỗ máy đó, và anh ta tự hào về nó: "Đảng là bất tử," anh ta nói với niềm tin thực sự. Đây không phải tha hóa — đây là thiết kế có chủ ý.</p>
+
+      <div class="split-compare">
+        <div class="sc-half sc-af">
+          <div class="sc-label">Tha Hóa Trong Animal Farm</div>
+          <ul>
+            <li>Xảy ra dần dần, không có kế hoạch từ đầu</li>
+            <li>Được biện hộ bằng hoàn cảnh — "vì cần thiết"</li>
+            <li>Có thể nhìn thấy bởi người quan sát bên ngoài</li>
+            <li>Mỗi bước vẫn cần biện hộ trước những con vật còn nhớ</li>
+            <li>Điểm khởi đầu là lý tưởng thực sự — Major chân thành</li>
+            <li>Kết quả: chế độ bóc lột giống chế độ cũ, chỉ với tên mới</li>
+          </ul>
+        </div>
+        <div class="sc-half sc-nf">
+          <div class="sc-label">Tha Hóa Trong 1984</div>
+          <ul>
+            <li>Đã hoàn tất trước khi câu chuyện bắt đầu — hệ thống đã hoàn chỉnh</li>
+            <li>Không cần biện hộ — Đảng tự định nghĩa sự thật</li>
+            <li>Vô hình từ bên trong — không ai còn nhớ "trước đây" là gì</li>
+            <li>Không cần biện hộ vì không ai có ngôn ngữ để đặt câu hỏi</li>
+            <li>Không có điểm khởi đầu lý tưởng trong phạm vi câu chuyện</li>
+            <li>Kết quả: một thực tại mới hoàn toàn, không có tiêu chuẩn so sánh</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament"><div class="ornament-inner">Phân Tích Song Song</div></div>
+
+  <!-- ─── VI ────────────────────────────────────────── -->
+  <section class="section" style="--i:6">
+    <div class="section-header">
+      <span class="sec-eyebrow">Kiểm Soát Ngôn Ngữ</span>
+      <h2 class="sec-title"><span class="sec-num-inline">VI.</span>Squealer vs Newspeak —<br><em>Nghệ Nhân Dối Trá</em> và <em class="b">Cỗ Máy Xóa Sổ Sự Thật</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Cả hai tác phẩm đều tập trung vào kiểm soát ngôn ngữ như một công cụ quyền lực cốt lõi — nhưng ở những cấp độ tinh vi hoàn toàn khác nhau. Squealer trong <em>Animal Farm</em> là bộ máy tuyên truyền nhân cách hóa: một sinh vật thông minh, có kỹ năng, chủ động biến dối trá thành sự thật bằng kỹ thuật hùng biện. Anh ta hoạt động trong khuôn khổ của ngôn ngữ hiện có — anh ta không thay đổi từ ngữ, anh ta thay đổi ngữ cảnh và cách đóng khung.</p>
+      <p>Newspeak trong <em>1984</em> là điều hoàn toàn khác: không phải tuyên truyền mà là <em>kỹ thuật ngôn ngữ học</em>. Nó không thuyết phục người ta tin vào dối trá — nó tước bỏ khả năng nhận ra dối trá bằng cách xóa bỏ từ ngữ cần thiết để nghĩ về nó. Sự khác biệt này là căn bản: Squealer cần người nghe thông minh để thuyết phục; Newspeak hoạt động hiệu quả nhất với người nghe bình thường, vì nó không nhắm vào sự đồng ý mà nhắm vào sự bất khả thi của bất đồng.</p>
+
+      <div class="callout c-af">
+        <div class="c-label">Squealer — Tuyên Truyền Như Nghệ Thuật</div>
+        <ul>
+          <li><strong>Phương pháp:</strong> Tái đóng khung nhận thức, số liệu giả, khủng bố bằng câu hỏi tu từ</li>
+          <li><strong>Điểm mạnh:</strong> Linh hoạt, thích ứng với từng tình huống, có thể giải thích bất kỳ điều gì</li>
+          <li><strong>Điểm yếu:</strong> Phụ thuộc vào người nghe không kiểm tra lại — nếu ai đó còn nhớ sự thật, Squealer thất bại</li>
+          <li><strong>Hạn chế căn bản:</strong> Hoạt động trong ngôn ngữ hiện có — người dùng ngôn ngữ đó vẫn có khả năng tư duy phê phán tiềm ẩn</li>
+        </ul>
+      </div>
+
+      <div class="callout c-nf">
+        <div class="c-label">Newspeak — Tiêu Diệt Khả Năng Tư Duy</div>
+        <ul>
+          <li><strong>Phương pháp:</strong> Thu hẹp từ vựng, đảo ngược ngữ nghĩa, xóa bỏ các khái niệm nguy hiểm</li>
+          <li><strong>Điểm mạnh:</strong> Không cần thuyết phục — khi hoàn chỉnh, người dùng nó không thể tư duy ngoài khuôn khổ của nó</li>
+          <li><strong>Điểm yếu:</strong> Cần thời gian — phải đợi thế hệ lớn lên hoàn toàn trong Newspeak</li>
+          <li><strong>Sức mạnh căn bản:</strong> Vĩnh viễn và tự động — không cần Squealer một khi Newspeak đã hoàn chỉnh</li>
+        </ul>
+      </div>
+
+      <p>Đây là lý do Newspeak đáng sợ hơn Squealer một cách không tương xứng: Squealer là một người — có thể bị thay thế, có thể mắc sai lầm, có thể bị vạch trần. Newspeak là một hệ thống — vô nhân cách, không mệt mỏi, và khi đã hoàn chỉnh, tự động duy trì chính nó mà không cần người vận hành. Đây là sự khác biệt giữa độc tài phụ thuộc vào tài năng cá nhân và toàn trị được thể chế hóa hoàn toàn.</p>
+    </div>
+  </section>
+
+  <!-- ─── VII ───────────────────────────────────────── -->
+  <section class="section" style="--i:7">
+    <div class="section-header">
+      <span class="sec-eyebrow">Người Bị Trị</span>
+      <h2 class="sec-title"><span class="sec-num-inline">VII.</span>Boxer vs Winston —<br><em>Lòng Trung Thành Không Tư Duy</em> và <em class="b">Tư Duy Không Đủ Sức</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Hai nhân vật trung tâm từ phía bị cai trị trong hai tác phẩm — Boxer và Winston Smith — là những nghiên cứu đối chiếu hoàn hảo về hai loại thất bại trước quyền lực toàn trị. Cả hai đều tốt bụng, cả hai đều thực sự muốn thế giới tốt hơn, và cả hai đều bị nghiền nát bởi hệ thống. Nhưng cách họ bị nghiền nát — và điều đó nói lên gì về hệ thống đã nghiền nát họ — là hoàn toàn khác nhau.</p>
+    </div>
+
+    <div class="split-compare">
+      <div class="sc-half sc-af">
+        <div class="sc-label">Boxer — Đức Hạnh Không Tư Duy</div>
+        <p style="margin-bottom:10px"><strong>Khẩu hiệu:</strong> "Tôi sẽ cố gắng hơn nữa" + "Napoleon luôn đúng"</p>
+        <p style="margin-bottom:10px"><strong>Điểm mạnh:</strong> Sức lực phi thường, tận tâm tuyệt đối, tốt bụng không giới hạn</p>
+        <p style="margin-bottom:10px"><strong>Điểm yếu chết người:</strong> Không có tư duy phê phán — tin tuyệt đối vào hệ thống, không thể đặt câu hỏi</p>
+        <p style="margin-bottom:10px"><strong>Số phận:</strong> Bị bán cho lò mổ khi không còn có ích — chính xác là điều Squealer nói không thể xảy ra</p>
+        <p><strong>Bài học:</strong> Đức hạnh cá nhân không bảo vệ được ai nếu thiếu ý thức chính trị</p>
+      </div>
+      <div class="sc-half sc-nf">
+        <div class="sc-label">Winston — Tư Duy Không Đủ Sức</div>
+        <p style="margin-bottom:10px"><strong>Khẩu hiệu:</strong> "Tự do là quyền được nói hai cộng hai bằng bốn"</p>
+        <p style="margin-bottom:10px"><strong>Điểm mạnh:</strong> Tư duy phê phán, ký ức về quá khứ, khả năng nhận ra dối trá</p>
+        <p style="margin-bottom:10px"><strong>Điểm yếu chết người:</strong> Đơn độc hoàn toàn — không có đồng minh, không có ngôn ngữ chung với người khác</p>
+        <p style="margin-bottom:10px"><strong>Số phận:</strong> Bị tra tấn đến mức thực sự yêu Big Brother — thất bại tâm lý hoàn toàn, không chỉ hành vi</p>
+        <p><strong>Bài học:</strong> Tư duy phê phán cá nhân không đủ — cần cộng đồng và ngôn ngữ chung để đề kháng</p>
+      </div>
+    </div>
+
+    <div class="body-text" style="margin-top:24px">
+      <p>Điều Orwell chỉ ra qua cả hai nhân vật là hai nửa của cùng một nghịch lý: <strong>Boxer có đủ ý chí và sức lực để đề kháng nhưng thiếu ý thức; Winston có đủ ý thức để thấy rõ nhưng thiếu cộng đồng để hành động.</strong> Toàn trị, trong cả hai phiên bản, hoạt động chính xác bằng cách duy trì nghịch lý này — không cho phép ý chí và ý thức cùng tồn tại trong cùng một người, ở cùng một thời điểm, với đủ đồng minh để tạo ra thay đổi thực sự.</p>
+    </div>
+  </section>
+
+  <!-- ─── VIII ──────────────────────────────────────── -->
+  <section class="section" style="--i:8">
+    <div class="section-header">
+      <span class="sec-eyebrow">Lịch Sử & Ký Ức</span>
+      <h2 class="sec-title"><span class="sec-num-inline">VIII.</span>Viết Lại Ký Ức —<br><em>Điều Chỉnh Bảy Điều Răn</em> và <em class="b">Xóa Sổ Quá Khứ Mỗi Ngày</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Cả hai chế độ đều hiểu một điều căn bản: <em>ai kiểm soát quá khứ thì kiểm soát hiện tại và tương lai</em>. Nhưng mức độ và phương pháp kiểm soát quá khứ trong hai tác phẩm khác nhau một cách đáng kể — và sự khác biệt đó nói lên rất nhiều về mức độ hoàn chỉnh của mỗi chế độ.</p>
+      <p>Trong <em>Animal Farm</em>, kiểm soát quá khứ còn thô sơ: Squealer đơn giản là nói dối về những sự kiện cụ thể và tin rằng con vật sẽ tự nghi ngờ ký ức của chính mình. Phương pháp này hiệu quả một phần — nhưng có giới hạn, vì Benjamin lừa vẫn nhớ. Clover ngựa vẫn nhớ. Có một quá khứ thực sự tồn tại, ngay cả khi ngày càng khó tiếp cận hơn.</p>
+      <p>Trong <em>1984</em>, kiểm soát quá khứ được công nghiệp hóa hoàn toàn. Winston làm việc tại Bộ Sự Thật mỗi ngày — xóa bỏ, chỉnh sửa, thay thế. Không có tài liệu nào là cố định; không có sự kiện nào là bất biến. Quan trọng hơn, Doublethink có nghĩa là không cần phải che giấu quá trình này — người ta có thể biết rằng quá khứ đang được thay đổi và đồng thời tin rằng phiên bản mới là đúng. Đây không phải lừa dối — đây là sự phá hủy khái niệm sự thật khách quan.</p>
+
+      <div class="callout c-dark">
+        <div class="c-label">Câu Hỏi Triết Học — Khi Nào Quá Khứ Biến Mất?</div>
+        <p>Trong <em>Animal Farm</em>, quá khứ vẫn tồn tại trong ký ức của những con vật già nhất — dù ngày càng mờ nhạt. Trong <em>1984</em>, không có quá khứ nào tồn tại ngoài những gì Đảng quyết định là quá khứ tại bất kỳ thời điểm nào. Nhà triết học Hannah Arendt, trong <em>The Origins of Totalitarianism</em>, gọi đây là điểm phân biệt giữa độc tài và toàn trị: độc tài kiểm soát hiện tại; toàn trị kiểm soát thực tại — bao gồm cả quá khứ và tương lai. Đây là lý do Orwell đặt cả một Bộ chuyên xử lý quá khứ — Bộ Sự Thật — bằng tên đặt ngược hoàn toàn với chức năng của nó.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── IX ─────────────────────────────────────────── -->
+  <section class="section" style="--i:9">
+    <div class="section-header">
+      <span class="sec-eyebrow">Triết Học Hy Vọng</span>
+      <h2 class="sec-title"><span class="sec-num-inline">IX.</span>Có Lối Thoát Không? —<br><em>Nhận Thức Muộn Màng</em> và <em class="b">Không Gian Bị Xóa Sổ</em></h2>
+    </div>
+    <div class="body-text">
+      <p>Câu hỏi cuối cùng và có lẽ quan trọng nhất là: trong hai tác phẩm, có hy vọng không? Không phải hy vọng theo nghĩa cảm xúc — mà theo nghĩa cấu trúc: có không gian nào, có tiềm năng nào, có lực lượng nào trong hệ thống có thể — dù chỉ về lý thuyết — đề kháng và thay đổi chế độ?</p>
+      <p>Trong <em>Animal Farm</em>, câu trả lời là: <em>có, nhưng chưa.</em> Cảnh cuối cùng — loài vật nhìn qua cửa sổ và nhận ra họ không phân biệt được lợn với người — là khoảnh khắc <strong>nhận thức</strong>. Và nhận thức, dù đau đớn và muộn màng, vẫn là tiền đề của đề kháng. Clovern ngựa vẫn nhớ giấc mơ cũ. Benjamin lừa vẫn đọc được chữ. Những con vật đứng trước cửa sổ vẫn có ký ức về trước khi Napoleon lên nắm quyền. Nếu họ hành động — và Orwell không cho họ hành động trong cuốn sách, nhưng không cho rằng họ không thể — thì có cơ sở.</p>
+
+      <div class="callout c-nf">
+        <div class="c-label">Tại Sao Winston Không Thể Thắng — Về Mặt Cấu Trúc</div>
+        <ul>
+          <li><strong>Không có ngôn ngữ chung:</strong> Những người có thể là đồng minh tiềm năng (Proles) sống trong Newspeak — không có từ ngữ để thảo luận về đề kháng</li>
+          <li><strong>Không có ký ức chung:</strong> Quá khứ được viết lại liên tục — không có điểm tham chiếu "trước đây tốt hơn" để kêu gọi</li>
+          <li><strong>Không có không gian an toàn:</strong> Telescreen khắp nơi — không có không gian vật lý để tổ chức</li>
+          <li><strong>Không có tổ chức thực:</strong> Brotherhood có thể không tồn tại — O'Brien chứng minh rằng ngay cả niềm tin vào kháng cự cũng là bẫy</li>
+          <li><strong>Không có tự ngã:</strong> Phòng 101 phá hủy điểm tham chiếu cuối cùng — bản sắc cá nhân. Không có "tôi" để đề kháng, không có đề kháng.</li>
+        </ul>
+      </div>
+
+      <p>Trong <em>1984</em>, câu trả lời là: <em>không</em> — ít nhất không trong phạm vi của cuốn sách và không với các điều kiện hiện tại. Orwell không nói toàn trị kiểu này là không thể bị lật đổ — nhưng ông nói rằng nó <em>không có nội tại điểm yếu</em>. Để lật đổ Oceania, trước tiên phải thay đổi những điều kiện căn bản nhất của nó — và điều đó đòi hỏi nguồn lực không có sẵn bên trong hệ thống.</p>
+      <p>Đây là lý do hai cuốn sách cần được đọc cùng nhau: <em>Animal Farm</em> cho ta thấy <strong>cửa sổ cơ hội</strong> — khoảnh khắc trong quá trình tha hóa khi đề kháng còn có thể; <em>1984</em> cho ta thấy điều gì xảy ra khi cửa sổ đó đóng lại hoàn toàn. Cùng nhau, chúng tạo ra một lý thuyết hành động chính trị hoàn chỉnh hơn bất kỳ tác phẩm đơn lẻ nào của thế kỷ XX: <strong>hành động trước khi Newspeak hoàn chỉnh, trước khi lịch sử bị xóa sổ, trước khi Phòng 101 tìm ra nỗi sợ của bạn</strong>.</p>
+    </div>
+
+    <div class="pullquote pullquote-nf">
+      <p>Đọc Animal Farm để hiểu làm thế nào tự do bị mất. Đọc 1984 để hiểu tại sao không thể lấy lại nó một khi đã mất. Và đọc cả hai để biết rằng khoảng cách giữa hai thế giới đó là khoảnh khắc chúng ta đang sống trong hiện tại.</p>
+      <cite>— Tổng hợp từ phân tích so sánh</cite>
+    </div>
+  </section>
+
+  <!-- MASTER COMPARISON TABLE -->
+  <div class="ornament"><div class="ornament-inner">Bảng Tổng Hợp</div></div>
+
+  <div class="callout c-both" style="padding:28px 32px">
+    <div class="c-label">Bảng So Sánh Hoàn Chỉnh — Hai Mô Hình Toàn Trị</div>
+    <table class="master-table">
+      <tr>
+        <th>Tiêu Chí</th>
+        <th>★ Trại Súc Vật (1945)</th>
+        <th>▸ 1984 (1949)</th>
+      </tr>
+      <tr><td>Phạm vi</td><td>Một trang trại — hữu hạn, cụ thể</td><td>Toàn bộ thế giới — không có bên ngoài</td></tr>
+      <tr><td>Cấp độ</td><td>Toàn trị đang hình thành</td><td>Toàn trị đã hoàn chỉnh</td></tr>
+      <tr><td>Mục đích quyền lực</td><td>Lợi ích vật chất (táo, whisky, đặc quyền)</td><td>Quyền lực thuần túy — không có mục đích ngoài nó</td></tr>
+      <tr><td>Công cụ chính</td><td>Bạo lực + tuyên truyền (Squealer)</td><td>Newspeak + Doublethink + giám sát + tra tấn tâm lý</td></tr>
+      <tr><td>Kiểm soát ngôn ngữ</td><td>Tuyên truyền trong ngôn ngữ hiện có</td><td>Phá hủy khả năng tư duy bằng cách xóa từ vựng</td></tr>
+      <tr><td>Kiểm soát lịch sử</td><td>Viết lại từng sự kiện qua Squealer</td><td>Công nghiệp hóa — Bộ Sự Thật làm việc mỗi ngày</td></tr>
+      <tr><td>Nhân vật bị cai trị</td><td>Boxer — đức hạnh không tư duy</td><td>Winston — tư duy không đủ sức</td></tr>
+      <tr><td>Kẻ thù</td><td>Nhận diện được — Napoleon, Squealer, chó</td><td>Mờ ám — Big Brother có thể không tồn tại</td></tr>
+      <tr><td>Có hy vọng không?</td><td>Có — nhận thức muộn màng vẫn là tiền đề</td><td>Không — trong phạm vi hệ thống hiện tại</td></tr>
+      <tr><td>Thể loại</td><td>Ngụ ngôn châm biếm — nhìn về quá khứ</td><td>Dystopia triết học — nhìn về tương lai</td></tr>
+      <tr><td>Thông điệp cốt lõi</td><td>Đây là cách cách mạng bị phản bội</td><td>Đây là điểm cuối nếu không ai ngăn lại</td></tr>
+    </table>
+  </div>
+
+  <!-- ENDNOTES -->
+  <div class="endnotes">
+    <div class="endnotes-title">Tài Liệu Tham Khảo</div>
+    <ol class="ref-list">
+      <li>Orwell, G. (1945). <em>Animal Farm: A Fairy Story</em>. Secker &amp; Warburg. London.</li>
+      <li>Orwell, G. (1949). <em>Nineteen Eighty-Four</em>. Secker &amp; Warburg. London.</li>
+      <li>Orwell, G. (1946). "Why I Write." <em>Gangrel</em>, No. 4.</li>
+      <li>Orwell, G. (1946). "Politics and the English Language." <em>Horizon</em>, Vol. 13.</li>
+      <li>Howe, I. (1957). <em>Politics and the Novel</em>. Horizon Press. New York.</li>
+      <li>Arendt, H. (1951). <em>The Origins of Totalitarianism</em>. Harcourt, Brace. New York.</li>
+      <li>Arendt, H. (1963). <em>Eichmann in Jerusalem: A Report on the Banality of Evil</em>. Viking Press.</li>
+      <li>Bowker, G. (2003). <em>George Orwell</em>. Little, Brown. London.</li>
+      <li>Crick, B. (1980). <em>George Orwell: A Life</em>. Secker &amp; Warburg.</li>
+      <li>Woodcock, G. (1966). <em>The Crystal Spirit: A Study of George Orwell</em>. Little, Brown.</li>
+      <li>Williams, R. (1971). <em>Orwell</em>. Fontana Modern Masters. London.</li>
+      <li>Milosz, C. (1953). <em>The Captive Mind</em>. Knopf. New York.</li>
+      <li>Foucault, M. (1975). <em>Surveiller et Punir</em>. Gallimard. Paris.</li>
+      <li>Fairclough, N. (1989). <em>Language and Power</em>. Longman. London.</li>
+      <li>Klemperer, V. (1947). <em>LTI: Lingua Tertii Imperii</em>. Aufbau-Verlag. Berlin.</li>
+      <li>Trotsky, L. (1937). <em>The Revolution Betrayed</em>. Doubleday, Doran &amp; Co.</li>
+      <li>Conquest, R. (1968). <em>The Great Terror</em>. Macmillan. London.</li>
+    </ol>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="journal-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Tạp Chí Văn Học & Chính Trị Học So Sánh · Số Đặc Biệt Orwell · 2026</div>
+    <div class="footer-copy">Bài viết được bảo hộ bản quyền học thuật. Trích dẫn ghi rõ nguồn.</div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const st = el.scrollTop || document.body.scrollTop;
+    const sh = el.scrollHeight - el.clientHeight;
+    document.getElementById('readingBar').style.width = (st / sh * 100) + '%';
+  });
+</script>
+</body>
+</html>
